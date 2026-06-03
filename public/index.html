@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>英会話練習アプリ</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>🗣️ 英会話練習</h1>
+      <p class="subtitle">AI と英語で話して、やさしい日本語フィードバックをもらおう</p>
+    </header>
+
+    <main class="chat-wrapper">
+      <div id="chat" class="chat" aria-live="polite"></div>
+
+      <div id="status" class="status" role="status"></div>
+
+      <form id="composer" class="composer" autocomplete="off">
+        <button
+          type="button"
+          id="micBtn"
+          class="mic-btn"
+          title="マイクで話す"
+          aria-label="マイクで話す"
+        >
+          🎤
+        </button>
+        <input
+          type="text"
+          id="textInput"
+          class="text-input"
+          placeholder="英語で入力（音声が使えない時のフォールバック）"
+        />
+        <button type="submit" id="sendBtn" class="send-btn">送信</button>
+      </form>
+    </main>
+
+    <footer class="app-footer">
+      <small>Chrome / Edge 推奨・localhost で起動 ・ 履歴はリロードで消えます</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
