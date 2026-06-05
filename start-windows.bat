@@ -8,15 +8,12 @@ rem ============================================
 rem このバッチファイルがある場所へ移動する
 cd /d "%~dp0"
 
-rem --- API キーの設定ファイルがあるか確認 ---
+rem --- .env が無ければ .env.example から自動で作る ---
 if not exist ".env" (
-  echo.
-  echo [!] .env ファイルが見つかりません。
-  echo     先に .env.example をコピーして .env を作り、
-  echo     ANTHROPIC_API_KEY に自分のカギを設定してください。
-  echo.
-  pause
-  exit /b
+  if exist ".env.example" (
+    copy ".env.example" ".env" >nul
+    echo .env を新しく作りました。あとで .env を開いて APIキー を貼ってください。
+  )
 )
 
 rem --- 初回だけ必要な部品を自動インストール ---
@@ -27,11 +24,11 @@ if not exist "node_modules" (
 
 rem --- サーバーを別ウィンドウで起動 ---
 echo 英会話アプリを起動しています...
-start "英会話アプリ サーバー (閉じると停止します)" node server.js
+start "英会話アプリ サーバー (閉じると停止します)" cmd /k node server.js
 
 rem --- サーバーが立ち上がるのを少し待ってからブラウザを開く ---
-timeout /t 2 >nul
+timeout /t 3 >nul
 start "" http://localhost:3000
 
-rem この起動用ウィンドウは閉じてOK
+rem この起動用ウィンドウは自動で閉じます
 exit /b
